@@ -10,12 +10,19 @@
 
       gtag('config', 'G-DJC9B22RE1');
     </script>
+
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity WebGL Player | Nagano</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
+      <style id="nagano-mobile-fit">
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+      #unity-container.unity-mobile, #unity-canvas.unity-mobile {
+        position: fixed; inset: 0; width: 100% !important; height: 100% !important;
+      }
+    </style>
+</head>
   <body>
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600></canvas>
@@ -65,11 +72,11 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/ShowerGuidance-20261009-133021-596.loader.js";
+      var loaderUrl = buildUrl + "/OfficialWebGL-20261219-174639-671.loader.js";
       var config = {
-        dataUrl: buildUrl + "/ShowerGuidance-20261009-133021-596.data.unityweb",
-        frameworkUrl: buildUrl + "/ShowerGuidance-20261009-133021-596.framework.js.unityweb",
-        codeUrl: buildUrl + "/ShowerGuidance-20261009-133021-596.wasm.unityweb",
+        dataUrl: buildUrl + "/OfficialWebGL-20261219-174639-671.data.unityweb",
+        frameworkUrl: buildUrl + "/OfficialWebGL-20261219-174639-671.framework.js.unityweb",
+        codeUrl: buildUrl + "/OfficialWebGL-20261219-174639-671.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Nagano",
@@ -84,7 +91,8 @@
       // the canvas DOM size and WebGL render target sizes yourself.
       // config.matchWebGLToCanvasSize = false;
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      var isMobileOrIpad = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+      if (isMobileOrIpad) {
         // Mobile device style: fill the whole browser client area with the game canvas:
 
         var meta = document.createElement('meta');
@@ -98,7 +106,7 @@
         // performance, uncomment the following line:
         // config.devicePixelRatio = 1;
 
-        unityShowBanner('WebGL builds are not supported on mobile devices.');
+        
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
 
